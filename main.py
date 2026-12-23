@@ -174,6 +174,15 @@ def main():
     assert "\n" not in line, "the entry must be one line"
     assert 1 <= len(line) <= 200, "the gate allows 1 to 200 characters"
     assert line.strip(), "the entry must not be only white space"
+    # Guard the winner-study benchmark, not just the gate: paid one-liners
+    # are short and checkable, and this brief names the load explicitly.
+    # If a future candidate edit lets a thinner line win on contrast or
+    # voice alone, fail here instead of shipping below the bar.
+    assert len(line) <= 75, "winner must keep the <=75-char benchmark shape"
+    assert best["specifics"] >= 3, "winner needs >=3 countable specifics"
+    lowered = line.lower()
+    for load in ("baubles", "lights", "star"):
+        assert load in lowered, f"winner must name the {load} it held"
 
     for row in scored:
         print(
